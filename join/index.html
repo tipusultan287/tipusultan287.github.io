@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Join an UNSPOKEN round</title><link rel="stylesheet" href="/styles.css"></head>
+<body><div class="shell">
+  <header><a class="brand" href="/">UNSPOKEN</a><nav><a href="/support/">Support</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></nav></header>
+  <main>
+    <div class="eyebrow">Nearby invite</div><h1>Open this round in UNSPOKEN.</h1>
+    <p class="lead">Keep both iPhones nearby. The app will use the invite code below to find the matching device.</p>
+    <div class="card"><div class="eyebrow">Invite code</div><h2 id="code">—</h2><a id="open" class="button" href="#">Open UNSPOKEN</a><a class="button secondary" href="/support/">Joining help</a></div>
+  </main>
+  <footer>© 2026 Talking Ventures LLC · UNSPOKEN</footer>
+</div>
+<script>
+  const queryCode = new URLSearchParams(location.search).get('code');
+  const pathCode = location.pathname.split('/').filter(Boolean)[1];
+  const code = String(queryCode || pathCode || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+  document.getElementById('code').textContent = code || 'INVALID';
+  const open = document.getElementById('open');
+  open.href = code ? `unspoken://join/${code}` : '/support/';
+  if (code) setTimeout(() => { location.href = open.href; }, 250);
+</script></body>
+</html>

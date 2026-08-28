@@ -1,0 +1,18 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["QJKW2B29B3.com.kashan.unspoken"],
+        "components": [
+          {
+            "/": "/join/*",
+            "comment": "Open UNSPOKEN nearby invitations in the iOS app."
+          }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": []
+  }
+}
